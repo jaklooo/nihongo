@@ -1,0 +1,645 @@
+/* --- Základné nastavenia a premenné --- */
+:root {
+    --bg-color: #fdfdfd;
+    --text-color: #3d3d3d;
+    --primary-color: #2c3e50; /* Tmavá bridlicová modrá */
+    --accent-color: #c0392b;  /* Jemnejšia červená */
+    --gold-color: #c6a969;    /* Tlmená zlatá */
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    --card-shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.1);
+    --font-jp: 'Noto Sans JP', sans-serif;
+    --seigaiha-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23fdfdfd'/%3E%3Cpath d='M 0 40 A 40 40 0 0 1 80 40' stroke='%23eaeaea' stroke-width='1' fill='none'/%3E%3Cpath d='M -40 40 A 40 40 0 0 1 40 40' stroke='%23eaeaea' stroke-width='1' fill='none'/%3E%3Cpath d='M 40 40 A 40 40 0 0 1 120 40' stroke='%23eaeaea' stroke-width='1' fill='none'/%3E%3Cpath d='M 0 80 A 40 40 0 0 1 80 80' stroke='%23eaeaea' stroke-width='1' fill='none'/%3E%3Cpath d='M -40 80 A 40 40 0 0 1 40 80' stroke='%23eaeaea' stroke-width='1' fill='none'/%3E%3Cpath d='M 40 80 A 40 40 0 0 1 120 80' stroke='%23eaeaea' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--seigaiha-pattern);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s;
+}
+
+/* --- Hlavička --- */
+header {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid #eee;
+}
+
+header h1 {
+    font-family: var(--font-jp);
+    font-size: 3rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+header p {
+    color: #777;
+    margin-top: 0.25rem;
+    font-size: 1.1rem;
+}
+
+/* --- Hlavné menu --- */
+#main-menu {
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eee;
+}
+
+#main-menu button {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 1rem 1.5rem;
+    margin: 0 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#main-menu button:hover {
+    color: var(--accent-color);
+    background-color: #fafafa;
+}
+
+#main-menu button.active {
+    border-bottom-color: var(--accent-color);
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+
+#main-menu button:disabled {
+    color: #bbb;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+.japanese-subtitle {
+    font-family: var(--font-jp);
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 2px;
+    font-weight: 400;
+}
+
+#main-menu button.active .japanese-subtitle {
+    color: var(--accent-color);
+}
+
+.settings-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.settings-btn svg {
+    fill: #555;
+    transition: fill 0.3s, transform 0.3s;
+}
+
+.settings-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.settings-btn:hover svg {
+    fill: var(--accent-color);
+    transform: rotate(30deg);
+}
+
+/* --- Hlavný obsah --- */
+main {
+    padding: 2.5rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Navigácia sekcií --- */
+#section-nav-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+#section-nav-container button {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.6rem 1.3rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+#section-nav-container button:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-2px);
+}
+
+#section-nav-container button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.2);
+}
+
+
+/* --- Grid pre karty --- */
+#card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.75rem;
+}
+
+/* --- Štýl pre Kartu so Slovíčkom --- */
+.vocab-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+    border: 1px solid #eee;
+}
+
+.vocab-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.vocab-card.starred {
+    background-color: #fffcf2; /* Jemný zlatý nádych */
+    border-left: 5px solid var(--gold-color);
+}
+
+.vocab-card-content .japanese {
+    font-family: var(--font-jp);
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.vocab-card-content .romaji {
+    font-style: italic;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.vocab-card-content .slovak {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.icon {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s, fill 0.3s;
+}
+.icon:hover {
+    transform: scale(1.2);
+}
+
+.star-icon { fill: #ccc; }
+.vocab-card.starred .star-icon, .flashcard-container.starred .star-icon { fill: var(--gold-color); }
+.speaker-icon { fill: #aaa; }
+.speaker-icon:hover { fill: var(--primary-color); }
+
+
+/* --- Štýl pre Flashcards --- */
+.flashcard-container {
+    perspective: 1000px;
+    height: 220px;
+}
+.flashcard-container.starred .flashcard {
+    border-left: 5px solid var(--gold-color);
+}
+
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.flashcard-container:hover .flashcard {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.flashcard-container.is-flipped .flashcard {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+
+.flashcard-front {
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.flashcard-front .japanese {
+    font-family: var(--font-jp);
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+    cursor: pointer;
+}
+
+.flashcard-back-content {
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.flashcard-back .romaji {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #555;
+}
+.flashcard-back .slovak {
+    font-size: 1.4rem;
+    margin-top: 1rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.flashcard-face .card-footer {
+    width: calc(100% - 3rem); /* (padding * 2) */
+    position: absolute;
+    bottom: 1.5rem;
+    background-color: transparent;
+    border: none;
+}
+
+/* --- Štýl pre Zobrazenie Jednej Flashcard --- */
+#flashcard-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 400px; /* Zabezpečí priestor */
+}
+
+#flashcard-holder {
+    width: 100%;
+    max-width: 500px; /* Maximálna šírka karty */
+    margin-bottom: 1.5rem;
+}
+
+#flashcard-progress {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+#flashcard-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+#flashcard-nav button {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#flashcard-nav button:hover {
+    background-color: #f5f5f5;
+    border-color: #bbb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+#flashcard-nav button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* --- Štýl pre Učenie sa --- */
+#learn-view {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#learn-nav-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+#learn-nav-container button {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.6rem 1.3rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+#learn-nav-container button:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-2px);
+}
+
+#learn-nav-container button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.2);
+}
+
+#learn-content {
+    width: 100%;
+}
+
+/* --- Štýl pre Hiragana tabuľku --- */
+.hiragana-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hiragana-card {
+    perspective: 1000px;
+    height: 120px;
+}
+
+.hiragana-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hiragana-card.flipped .hiragana-card-inner {
+    transform: rotateY(180deg);
+}
+
+.hiragana-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--card-bg);
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.3s;
+}
+
+.hiragana-card:hover .hiragana-card-face {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.hiragana-card-front {
+    flex-direction: column;
+}
+
+.hiragana-card-back {
+    transform: rotateY(180deg);
+    background-color: #f8f9fa;
+}
+
+.hiragana-character {
+    font-family: var(--font-jp);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.hiragana-romaji {
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+}
+
+/* --- Štýly pre modálne okno nastavení --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.visible .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close-btn:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+.setting-item {
+    margin-bottom: 1.5rem;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.setting-item select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #a52f24;
+}
+
+.btn-secondary {
+    background-color: #f8f9fa;
+    color: var(--primary-color);
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef;
+    border-color: #aaa;
+}
+
+.hiragana-speaker {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    fill: #aaa;
+    transition: fill 0.3s, transform 0.2s;
+}
+
+.hiragana-speaker:hover {
+    fill: var(--primary-color);
+    transform: scale(1.1);
+}
+
+/* --- Pätička --- */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #999;
+    border-top: 1px solid #eee;
+}
